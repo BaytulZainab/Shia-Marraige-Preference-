@@ -1,0 +1,1254 @@
+html_code = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Shia Marriage Blueprint — Interactive Compatibility & Preference Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #111830;
+      --bg-navy: #1A2444;
+      --gold: #D4A853;
+      --gold-light: #E9CA86;
+      --ivory: #FCFBF8;
+      --ivory-soft: #F3EFE7;
+      --ink: #171E30;
+      --muted: #566077;
+      --border: #E3DCCF;
+      --accent-soft: #EEF1F9;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic geometric lattice background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: 0.08;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='84' height='84' viewBox='0 0 84 84' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4A853' stroke-width='0.9'%3E%3Cpolygon points='42,4 52,32 80,42 52,52 42,80 32,52 4,42 32,32'/%3E%3Ccircle cx='42' cy='42' r='16'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 84px 84px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--ivory);
+      border-radius: 22px;
+      border: 1px solid rgba(212, 168, 83, 0.4);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+      padding: 40px 36px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      content: "✦";
+      font-size: 0.68rem;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--bg-navy);
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 5vw, 2.95rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.6vw, 1.95rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    p.lead {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .q-hint {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      background: var(--ivory-soft);
+      border: 1px solid var(--border);
+      color: var(--bg-navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--bg-navy);
+      color: var(--ivory);
+      box-shadow: 0 8px 20px rgba(26, 36, 68, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: #23315C;
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1A1405;
+    }
+
+    .btn-gold:hover {
+      background: #C39642;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--bg-navy);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bg-navy);
+      background: var(--ivory-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Progress Bar */
+    .progress-wrap { margin-bottom: 24px; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--ivory-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bg-navy), var(--gold));
+      border-radius: 999px;
+      transition: width 0.32s ease;
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 14px 17px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--gold);
+      background: #FFFDF8;
+    }
+
+    .option-btn.selected {
+      border-color: var(--bg-navy);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(26, 36, 68, 0.12);
+    }
+
+    .opt-marker {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--ivory-soft);
+      color: var(--bg-navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .opt-marker {
+      background: var(--bg-navy);
+      color: var(--ivory);
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Demographics form */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 26px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--bg-navy);
+      margin-bottom: 6px;
+    }
+
+    .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    /* Results */
+    .result-banner {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, #243360 100%);
+      color: var(--ivory);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(212, 168, 83, 0.5);
+      text-align: center;
+    }
+
+    .result-banner .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .result-banner h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.9rem, 4.5vw, 2.55rem);
+      margin-bottom: 8px;
+    }
+
+    .result-banner .subtitle {
+      font-size: 0.96rem;
+      color: #D9E0F2;
+      font-style: italic;
+    }
+
+    .result-desc {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .insight-box {
+      background: var(--ivory-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .insight-box strong {
+      color: var(--bg-navy);
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 26px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .radar-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dim-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .dim-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--bg-navy);
+    }
+
+    .dim-track {
+      height: 8px;
+      background: var(--ivory-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bg-navy), var(--gold));
+      border-radius: 999px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .action-row .btn { flex: 1 1 180px; }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(252, 251, 248, 0.65);
+    }
+
+    footer button {
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      text-decoration: underline;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      margin-left: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .card { padding: 26px 18px; }
+      .demo-grid, .viz-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- INTRO SCREEN -->
+    <section id="screen-intro" class="card">
+      <div class="eyebrow">Interactive Sociological Quiz</div>
+      <h1>Your Shia Marriage Blueprint</h1>
+      <p class="lead">
+        Instead of filling out a dry survey, discover your personal <strong>Marriage Compatibility Archetype</strong>.
+        Based on real sociological patterns in contemporary Shia marriage spaces, this 16-question interactive quiz maps what you actually prioritize across
+        <strong>Deen &amp; Orthopraxy</strong>, <strong>Ahlul Bayt &amp; Azadari</strong>, <strong>Culture &amp; Family</strong>, <strong>Character &amp; Sakinah</strong>, and <strong>Pragmatic Fit</strong>.
+      </p>
+      <div class="pill-row">
+        <span class="pill">16 Short Questions</span>
+        <span class="pill">~3 Minutes</span>
+        <span class="pill">100% Anonymous</span>
+        <span class="pill">Shareable Blueprint Card</span>
+      </div>
+      <button id="btn-start" class="btn btn-primary" style="width:100%;">Discover My Blueprint →</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">Question 1 of 16</span>
+          <span id="q-pct">6%</span>
+        </div>
+        <div class="progress-track">
+          <div id="q-progress" class="progress-fill" style="width: 6%;"></div>
+        </div>
+      </div>
+      <h2 id="q-title"></h2>
+      <div id="q-hint" class="q-hint"></div>
+      <div id="q-options" class="options"></div>
+      <div class="nav-row">
+        <button id="btn-prev" class="btn btn-outline">← Back</button>
+        <button id="btn-next" class="btn btn-primary" disabled>Next →</button>
+      </div>
+    </section>
+
+    <!-- DEMOGRAPHICS SCREEN -->
+    <section id="screen-demo" class="card hidden">
+      <div class="eyebrow">Final Step</div>
+      <h2>Anonymous Research Profile</h2>
+      <p class="lead">
+        Add quick anonymous context to help compare marriage preferences across gender, region, and heritage. No emails or names are ever collected.
+      </p>
+      <div class="demo-grid">
+        <div class="field">
+          <label for="demo-gender">Gender</label>
+          <select id="demo-gender">
+            <option value="">Prefer not to say</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-age">Age Group</label>
+          <select id="demo-age">
+            <option value="">Prefer not to say</option>
+            <option value="18-21">18–21</option>
+            <option value="22-25">22–25</option>
+            <option value="26-29">26–29</option>
+            <option value="30-34">30–34</option>
+            <option value="35+">35+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-region">Where You Live</label>
+          <select id="demo-region">
+            <option value="">Prefer not to say</option>
+            <option value="US / Canada">US / Canada</option>
+            <option value="UK / Ireland">UK / Ireland</option>
+            <option value="Europe">Europe (non-UK)</option>
+            <option value="Pakistan / India">Pakistan / India</option>
+            <option value="Middle East / Gulf">Middle East / Gulf</option>
+            <option value="Australia / NZ">Australia / New Zealand</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-heritage">Heritage / Ethnicity</label>
+          <select id="demo-heritage">
+            <option value="">Prefer not to say</option>
+            <option value="Pakistani">Pakistani</option>
+            <option value="Indian">Indian</option>
+            <option value="Lebanese">Lebanese</option>
+            <option value="Iraqi">Iraqi</option>
+            <option value="Iranian / Persian">Iranian / Persian</option>
+            <option value="Gulf / Other Arab">Gulf / Other Arab</option>
+            <option value="Afghan / Hazara">Afghan / Hazara</option>
+            <option value="East African / Khoja">East African / Khoja</option>
+            <option value="Revert / Western / Other">Revert / Western / Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-marital">Marital Status</label>
+          <select id="demo-marital">
+            <option value="">Prefer not to say</option>
+            <option value="Never married">Never married</option>
+            <option value="Divorced (no kids)">Divorced (no kids)</option>
+            <option value="Divorced (with kids)">Divorced (with kids)</option>
+            <option value="Widowed">Widowed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-syed">Are you Syed / Sayyid?</label>
+          <select id="demo-syed">
+            <option value="">Prefer not to say</option>
+            <option value="Yes">Yes</option>
+            <option value="No">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-kids">Views on Having Children</label>
+          <select id="demo-kids">
+            <option value="">Prefer not to say</option>
+            <option value="Definitely want kids">Definitely want kids</option>
+            <option value="Open, not rushed">Open, not rushed</option>
+            <option value="Unsure">Unsure</option>
+            <option value="Do not want kids">Do not want kids</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="demo-background">Shia Background</label>
+          <select id="demo-background">
+            <option value="">Prefer not to say</option>
+            <option value="Born Twelver Shia">Born Twelver Shia</option>
+            <option value="Revert / Convert">Revert / Convert</option>
+            <option value="Mixed Sunni-Shia family">Mixed Sunni–Shia family</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button id="btn-demo-back" class="btn btn-outline">← Back</button>
+        <button id="btn-finish" class="btn btn-gold">Reveal My Marriage Blueprint ✦</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="card hidden">
+      <div class="result-banner">
+        <span class="badge">Your Shia Marriage Blueprint</span>
+        <h2 id="res-title"></h2>
+        <div id="res-subtitle" class="subtitle"></div>
+      </div>
+
+      <p id="res-desc" class="result-desc"></p>
+
+      <div id="res-match" class="insight-box"></div>
+
+      <div class="viz-grid">
+        <div id="radar-container" class="radar-wrap"></div>
+        <div id="dim-bars" class="dim-bars"></div>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-copy" class="btn btn-primary">Copy Shareable Result</button>
+        <button id="btn-png" class="btn btn-gold">Download Story Card (PNG)</button>
+        <button id="btn-retake" class="btn btn-outline">Retake Quiz</button>
+      </div>
+      <div id="sync-status" class="status-note"></div>
+    </section>
+
+    <footer>
+      Anonymous Shia marriage sociology study · Zero personal identifiers collected.
+      <button id="btn-export-csv" type="button">Export Local Data CSV</button>
+    </footer>
+  </div>
+
+  <script>
+    // PASTE YOUR NEW GOOGLE APPS SCRIPT WEB APP URL HERE (from a dedicated Google Sheet for Marriage Data)
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwM7o5yZc5hp1_QC8O9rTCWSHBuBAcF3nDilytx7RVF78sOfxzgI4prjskzlneoyQuI/exec";
+
+    const DIMENSIONS = [
+      { key: 'deen',      label: 'Deen & Orthopraxy',    short: 'Deen' },
+      { key: 'aza',       label: 'Ahlul Bayt & Azadari', short: 'Azadari' },
+      { key: 'trad',      label: 'Culture & Heritage',   short: 'Heritage' },
+      { key: 'akhlaq',    label: 'Character & Sakinah',  short: 'Sakinah' },
+      { key: 'pragmatic', label: 'Pragmatic & Modern',   short: 'Pragmatic' }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 'q1_self_religiosity',
+        type: 'single',
+        q: '1. How would you describe your own level of religious practice?',
+        options: [
+          { text: 'Strictly practicing / devout', scores: { deen: 3, aza: 1 } },
+          { text: 'Practicing', scores: { deen: 2, akhlaq: 1 } },
+          { text: 'Moderately religious / balanced', scores: { pragmatic: 2, akhlaq: 1 } },
+          { text: 'Cultural Shia / not very practicing', scores: { trad: 2, pragmatic: 1 } },
+          { text: 'Still learning / actively working on my faith', scores: { akhlaq: 2, deen: 1 } }
+        ]
+      },
+      {
+        id: 'q2_practicing_means',
+        type: 'multi',
+        max: 3,
+        q: '2. What does "practicing" primarily mean to you in a spouse?',
+        options: [
+          { text: 'Fulfilling daily wajibat (5 daily prayers, fasting, halal)', scores: { deen: 2 } },
+          { text: 'Avoiding major prohibitions (alcohol, drugs, vaping, zina)', scores: { deen: 2 } },
+          { text: 'Modest dress / hijab', scores: { deen: 2 } },
+          { text: 'Strong akhlaq (kindness, honesty, emotional safety)', scores: { akhlaq: 3 } },
+          { text: 'Active Shia devotion (majalis, azadari, ziyarat)', scores: { aza: 3 } },
+          { text: 'Following a marja closely in daily rulings', scores: { deen: 2 } },
+          { text: 'Trying to grow closer to Allah together', scores: { akhlaq: 2, deen: 1 } }
+        ]
+      },
+      {
+        id: 'q3_dealbreakers',
+        type: 'multi',
+        max: 6,
+        q: '3. Which lifestyle boundaries are strict dealbreakers for you?',
+        options: [
+          { text: 'Alcohol or recreational drugs', scores: { deen: 1 } },
+          { text: 'Smoking, vaping, or shisha/hookah', scores: { deen: 1, pragmatic: 1 } },
+          { text: 'Listening to music or clubbing/parties', scores: { deen: 2 } },
+          { text: 'Close opposite-gender friendships (free-mixing)', scores: { deen: 2, trad: 1 } },
+          { text: 'Past romantic or sexual relationships', scores: { deen: 1, trad: 1 } },
+          { text: 'None of these are automatic dealbreakers', scores: { pragmatic: 2, akhlaq: 1 } }
+        ]
+      },
+      {
+        id: 'q4_hijab',
+        type: 'single',
+        q: '4. How important is hijab / modest dress in your partner (or yourself)?',
+        options: [
+          { text: 'Essential — strict hijab / modest dress required', scores: { deen: 3 } },
+          { text: 'Preferred, but flexible on style or level', scores: { deen: 1, pragmatic: 1 } },
+          { text: 'Modesty in behavior matters more than dress code', scores: { akhlaq: 2, pragmatic: 1 } },
+          { text: 'Not important', scores: { pragmatic: 2 } }
+        ]
+      },
+      {
+        id: 'q5_love_ahlulbayt',
+        type: 'multi',
+        max: 3,
+        q: '5. When you look for "love of Ahlul Bayt" in a spouse, what does that mean to you?',
+        options: [
+          { text: 'Emotional grief & crying for Imam Hussain (a.s.)', scores: { aza: 3 } },
+          { text: 'Regularly attending Muharram majalis & azadari', scores: { aza: 3 } },
+          { text: 'Living by their akhlaq (justice, mercy, humility)', scores: { akhlaq: 3 } },
+          { text: 'Modeling marriage on Imam Ali (a.s.) & Lady Fatima (s.a.)', scores: { akhlaq: 2, aza: 1 } },
+          { text: 'Raising our future kids on the teachings of the 12 Imams', scores: { aza: 2, deen: 1 } },
+          { text: 'Traveling for ziyarat (Karbala, Najaf, Mashhad) together', scores: { aza: 2 } },
+          { text: 'Firm theological wilayah & allegiance to the Imams', scores: { deen: 2, aza: 1 } }
+        ]
+      },
+      {
+        id: 'q6_majalis_attendance',
+        type: 'single',
+        q: '6. How important is attending Muharram majalis / Shia centers together?',
+        options: [
+          { text: 'Essential — we must attend together regularly', scores: { aza: 3, trad: 1 } },
+          { text: 'Important during Muharram/Ashura, flexible year-round', scores: { aza: 2, pragmatic: 1 } },
+          { text: 'Nice to have, but private devotion at home is enough', scores: { akhlaq: 2, pragmatic: 1 } },
+          { text: 'Not important', scores: { pragmatic: 2 } }
+        ]
+      },
+      {
+        id: 'q7_marja',
+        type: 'single',
+        q: '7. How important is marja / taqlid alignment with your spouse?',
+        options: [
+          { text: 'Must follow the same marja', scores: { deen: 3 } },
+          { text: 'Must follow a recognized marja, even if different', scores: { deen: 2 } },
+          { text: 'Not important as long as core Shia fiqh aligns', scores: { pragmatic: 2, akhlaq: 1 } },
+          { text: 'Not important at all', scores: { pragmatic: 2 } }
+        ]
+      },
+      {
+        id: 'q8_sunni_shia',
+        type: 'single',
+        q: '8. Would you consider marrying a Sunni Muslim?',
+        options: [
+          { text: 'No — must be Twelver Shia', scores: { aza: 2, deen: 2 } },
+          { text: 'Only if they convert to Shia Islam', scores: { aza: 2, deen: 1 } },
+          { text: 'Only if they agree to raise children as Shia', scores: { pragmatic: 2, aza: 1 } },
+          { text: 'Yes, without hesitation', scores: { pragmatic: 3, akhlaq: 1 } }
+        ]
+      },
+      {
+        id: 'q9_mutah',
+        type: 'single',
+        q: "9. What is your stance on mut'ah (temporary marriage)?",
+        options: [
+          { text: 'Open to non-intimate mut\'ah during the talking/engagement stage', scores: { deen: 2, pragmatic: 1 } },
+          { text: 'Open to it for full companionship / intimacy', scores: { pragmatic: 2 } },
+          { text: 'Accept it is halal, but not for me personally', scores: { trad: 1, akhlaq: 1 } },
+          { text: "Dealbreaker if a potential has done mut'ah in the past", scores: { trad: 2, deen: 1 } }
+        ]
+      },
+      {
+        id: 'q10_ethnicity',
+        type: 'single',
+        q: '10. Do you prefer a spouse from the same ethnic / cultural background?',
+        options: [
+          { text: 'Yes — strict requirement', scores: { trad: 3 } },
+          { text: 'Strongly preferred, but open to others', scores: { trad: 2 } },
+          { text: 'No preference — open to any ethnicity', scores: { akhlaq: 2, pragmatic: 1 } }
+        ]
+      },
+      {
+        id: 'q11_syed_personal',
+        type: 'single',
+        q: '11. What is your personal preference on Syed / Non-Syed marriage?',
+        options: [
+          { text: 'Must be Syed', scores: { trad: 3 } },
+          { text: 'Prefer Syed, but open to Non-Syed', scores: { trad: 2 } },
+          { text: 'No preference at all', scores: { akhlaq: 2, pragmatic: 1 } },
+          { text: 'Prefer Non-Syed', scores: { pragmatic: 1 } }
+        ]
+      },
+      {
+        id: 'q12_syed_family',
+        type: 'single',
+        q: '12. Does your family enforce a Syed / Non-Syed restriction?',
+        options: [
+          { text: 'Yes — strict family requirement', scores: { trad: 3 } },
+          { text: 'Family prefers it, but would accept my choice', scores: { trad: 1, pragmatic: 1 } },
+          { text: 'No — family does not care', scores: { pragmatic: 2 } },
+          { text: 'Not applicable to my community', scores: { pragmatic: 1 } }
+        ]
+      },
+      {
+        id: 'q13_financial_roles',
+        type: 'single',
+        q: '13. What financial & household dynamic do you want?',
+        options: [
+          { text: 'Traditional (husband full provider, wife homemaker)', scores: { trad: 3, deen: 1 } },
+          { text: 'Modified traditional (husband main provider, wife works if she chooses)', scores: { pragmatic: 2, trad: 1 } },
+          { text: 'Egalitarian / 50–50 shared earning and domestic chores', scores: { pragmatic: 3, akhlaq: 1 } },
+          { text: 'Flexible depending on life stage', scores: { akhlaq: 2, pragmatic: 2 } }
+        ]
+      },
+      {
+        id: 'q14_living_relocation',
+        type: 'single',
+        q: '14. Preferred living arrangement after marriage?',
+        options: [
+          { text: 'Strictly separate / independent home', scores: { pragmatic: 3 } },
+          { text: 'Separate preferred, open to short-term joint family', scores: { pragmatic: 2, trad: 1 } },
+          { text: 'Happy to live in a joint family with parents/in-laws', scores: { trad: 3 } },
+          { text: 'Flexible — depends on the situation', scores: { akhlaq: 2 } }
+        ]
+      },
+      {
+        id: 'q15_character_traits',
+        type: 'multi',
+        max: 3,
+        q: '15. Pick your top 3 non-religious character traits in a spouse:',
+        options: [
+          { text: 'Emotional maturity & empathy', scores: { akhlaq: 3 } },
+          { text: 'Honesty, loyalty & trustworthiness', scores: { akhlaq: 2, deen: 1 } },
+          { text: 'Clear, healthy communication', scores: { akhlaq: 2, pragmatic: 1 } },
+          { text: 'Kindness, gentleness & compassion', scores: { akhlaq: 3 } },
+          { text: 'Peace, calm & emotional safety (sakinah)', scores: { akhlaq: 3 } },
+          { text: 'Sense of humor & genuine friendship', scores: { akhlaq: 2, pragmatic: 1 } },
+          { text: 'Ambition, financial stability & work ethic', scores: { pragmatic: 3 } },
+          { text: 'Deep respect for family & elders', scores: { trad: 3 } }
+        ]
+      },
+      {
+        id: 'q16_biggest_barrier',
+        type: 'single',
+        q: '16. What feels like the biggest barrier in finding a Shia spouse right now?',
+        options: [
+          { text: 'Small Shia population in my area', scores: { pragmatic: 1 } },
+          { text: 'Mismatch in religiosity (too strict or not practicing enough)', scores: { deen: 2 } },
+          { text: 'Family, cultural, or Syed restrictions', scores: { trad: 2 } },
+          { text: 'Financial pressure or unrealistic material expectations', scores: { pragmatic: 2 } },
+          { text: 'Ghosting / unserious people on apps and online spaces', scores: { akhlaq: 2 } },
+          { text: 'Lack of trustworthy community matchmaking spaces', scores: { aza: 1, trad: 1 } }
+        ]
+      }
+    ];
+
+    const ARCHETYPES = {
+      deen: {
+        title: 'The Deen-First Purist',
+        subtitle: 'Building a Clear, Principled & Akhirah-Centered Home',
+        desc: 'For you, marriage is first and foremost a spiritual covenant. You look for clear alignment on daily wajibat, modesty, halal boundaries, and jurisprudential integrity—because you believe shared discipline is what keeps a home grounded when life gets hard.',
+        match: 'Best Match Energy: Someone who treats core Islamic obligations as non-negotiable, communicates expectations upfront, and views marriage as a shared path to Jannah.'
+      },
+      aza: {
+        title: 'The Husayni Homemaker',
+        subtitle: 'Anchored in Love of Ahlul Bayt, Muharram & Spiritual Warmth',
+        desc: 'You envision a home where the remembrance of the Ahlul Bayt is felt, not just theorized. Attending majalis together, honoring Muharram, dreaming of Karbala, and raising children who love Imam Hussain (a.s.) sit at the emotional heart of your blueprint.',
+        match: 'Best Match Energy: A spiritually tender partner who shares your devotion to the Ahlul Bayt and wants to model marriage on the simplicity and mutual respect of Imam Ali (a.s.) and Lady Fatima (s.a.).'
+      },
+      akhlaq: {
+        title: 'The Sakinah Seeker',
+        subtitle: 'Prioritizing Emotional Safety, Akhlaq & Genuine Partnership',
+        desc: 'You look past rigid checklists and measure compatibility by character. Emotional maturity, kindness, honest communication, and peaceful companionship (sakinah) matter far more to you than performative religiosity or cultural status.',
+        match: 'Best Match Energy: An emotionally intelligent, self-aware partner whose faith shows up in gentleness, accountability, and making home feel like a safe harbor.'
+      },
+      trad: {
+        title: 'The Heritage Guardian',
+        subtitle: 'Rooted in Shared Culture, Family Harmony & Traditional Foundations',
+        desc: 'You understand that marriage joins two families, not just two individuals. Shared cultural fluency, family alignment, lineage expectations, and clear traditional roles give your vision of marriage stability and continuity.',
+        match: 'Best Match Energy: A family-oriented partner from a compatible cultural background who respects elders, values tradition, and wants seamless family integration.'
+      },
+      pragmatic: {
+        title: 'The Pragmatic Builder',
+        subtitle: 'Balancing Faith with Independence, Realism & Modern Partnership',
+        desc: 'You approach marriage with clear eyes and practical wisdom. While faith matters, you also care deeply about realistic logistics—financial readiness, independent living, mutual flexibility, and building a functional modern life together.',
+        match: 'Best Match Energy: A grounded, communicative partner who blends core Islamic values with real-world maturity, ambition, and low-drama problem solving.'
+      },
+      balanced: {
+        title: 'The Harmonious All-Rounder',
+        subtitle: 'Blending Practicing Faith, Warm Character & Real-World Fit',
+        desc: 'Your blueprint refuses extremes. You want a partner who balances sincere Shia practice and love for the Ahlul Bayt with emotional warmth, cultural ease, and practical stability—creating a home that feels both spiritually anchored and genuinely joyful.',
+        match: 'Best Match Energy: A well-rounded, adaptable Shia partner who is steady in their deen, kind in their akhlaq, and realistic about navigating modern life together.'
+      }
+    };
+
+    let currentIdx = 0;
+    // Store single choice as index (number) and multi choice as array of indices
+    const answers = QUESTIONS.map(q => (q.type === 'multi' ? [] : null));
+    let lastResult = null;
+    const el = id => document.getElementById(id);
+
+    function showScreen(id) {
+      ['screen-intro', 'screen-quiz', 'screen-demo', 'screen-result'].forEach(s => {
+        el(s).classList.toggle('hidden', s !== id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isAnswered(idx) {
+      const q = QUESTIONS[idx];
+      return q.type === 'multi' ? answers[idx].length > 0 : answers[idx] !== null;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const num = currentIdx + 1;
+      const pct = Math.round((num / QUESTIONS.length) * 100);
+
+      el('q-counter').textContent = `Question ${num} of ${QUESTIONS.length}`;
+      el('q-pct').textContent = `${pct}%`;
+      el('q-progress').style.width = `${pct}%`;
+      el('q-title').textContent = q.q;
+      el('q-hint').textContent = q.type === 'multi'
+        ? (q.max < q.options.length ? `Select up to ${q.max} options` : 'Select all that apply')
+        : 'Select one option';
+
+      const wrap = el('q-options');
+      wrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+      q.options.forEach((opt, idx) => {
+        const selected = q.type === 'multi' ? answers[currentIdx].includes(idx) : answers[currentIdx] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn' + (selected ? ' selected' : '');
+        const marker = q.type === 'multi' ? (selected ? '✓' : '+') : letters[idx];
+        btn.innerHTML = `<span class="opt-marker">${marker}</span><span>${opt.text}</span>`;
+
+        btn.addEventListener('click', () => {
+          if (q.type === 'multi') {
+            const arr = answers[currentIdx];
+            const pos = arr.indexOf(idx);
+            if (pos >= 0) {
+              arr.splice(pos, 1);
+            } else if (arr.length < q.max) {
+              arr.push(idx);
+            }
+          } else {
+            answers[currentIdx] = idx;
+          }
+          renderQuestion();
+        });
+        wrap.appendChild(btn);
+      });
+
+      el('btn-prev').disabled = currentIdx === 0;
+      el('btn-next').disabled = !isAnswered(currentIdx);
+      el('btn-next').textContent = currentIdx === QUESTIONS.length - 1 ? 'Continue →' : 'Next →';
+    }
+
+    function computeScores() {
+      const raw = { deen: 0, aza: 0, trad: 0, akhlaq: 0, pragmatic: 0 };
+      const maxP = { deen: 0, aza: 0, trad: 0, akhlaq: 0, pragmatic: 0 };
+
+      QUESTIONS.forEach((q, qi) => {
+        if (q.type === 'single') {
+          DIMENSIONS.forEach(d => {
+            maxP[d.key] += Math.max(...q.options.map(o => o.scores[d.key] || 0));
+          });
+          const chosen = q.options[answers[qi]];
+          if (chosen) Object.entries(chosen.scores).forEach(([k, v]) => { raw[k] += v; });
+        } else {
+          // For multi-select, sum top `max` possible scores per dimension
+          DIMENSIONS.forEach(d => {
+            const vals = q.options.map(o => o.scores[d.key] || 0).sort((a, b) => b - a);
+            maxP[d.key] += vals.slice(0, q.max).reduce((a, b) => a + b, 0);
+          });
+          answers[qi].forEach(optIdx => {
+            const chosen = q.options[optIdx];
+            if (chosen) Object.entries(chosen.scores).forEach(([k, v]) => { raw[k] += v; });
+          });
+        }
+      });
+
+      const pct = {};
+      DIMENSIONS.forEach(d => {
+        pct[d.key] = maxP[d.key] > 0 ? Math.min(100, Math.round((raw[d.key] / maxP[d.key]) * 100)) : 0;
+      });
+
+      const sorted = Object.entries(pct).sort((a, b) => b[1] - a[1]);
+      const [topKey, topVal] = sorted[0];
+      const [secKey, secVal] = sorted[1];
+
+      let archKey = topKey;
+      if (topVal - secVal <= 5) {
+        archKey = 'balanced';
+      }
+
+      return { raw, pct, archKey, archetype: ARCHETYPES[archKey] };
+    }
+
+    function buildRadarSVG(pct) {
+      const size = 250, cx = 125, cy = 125, r = 82;
+      const angleFor = i => (-Math.PI / 2) + (i * 2 * Math.PI / 5);
+      const pt = (val, i) => {
+        const a = angleFor(i);
+        const rad = (val / 100) * r;
+        return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+      };
+
+      let gridSvg = '';
+      [25, 50, 75, 100].forEach(lv => {
+        const pts = DIMENSIONS.map((_, i) => pt(lv, i).join(',')).join(' ');
+        gridSvg += `<polygon points="${pts}" fill="none" stroke="#E0D8C8" stroke-width="1"/>`;
+      });
+
+      let axesSvg = '', labelsSvg = '';
+      DIMENSIONS.forEach((d, i) => {
+        const [x, y] = pt(100, i);
+        axesSvg += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E0D8C8" stroke-width="1"/>`;
+        const [lx, ly] = pt(124, i);
+        const anchor = Math.abs(lx - cx) < 8 ? 'middle' : (lx > cx ? 'start' : 'end');
+        labelsSvg += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#1A2444">${d.short}</text>`;
+      });
+
+      const dataPts = DIMENSIONS.map((d, i) => pt(Math.max(pct[d.key], 8), i).join(',')).join(' ');
+      const dotsSvg = DIMENSIONS.map((d, i) => {
+        const [dx, dy] = pt(Math.max(pct[d.key], 8), i);
+        return `<circle cx="${dx}" cy="${dy}" r="4" fill="#D4A853" stroke="#1A2444" stroke-width="1.5"/>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" width="240" height="240" aria-label="5-Axis Compatibility Radar">
+          ${gridSvg}${axesSvg}
+          <polygon points="${dataPts}" fill="rgba(26, 36, 68, 0.25)" stroke="#1A2444" stroke-width="2.2"/>
+          ${dotsSvg}${labelsSvg}
+        </svg>
+      `;
+    }
+
+    function buildPayload(result) {
+      const qAnswers = {};
+      QUESTIONS.forEach((q, qi) => {
+        if (q.type === 'multi') {
+          qAnswers[q.id] = answers[qi].map(idx => q.options[idx].text).join(' | ');
+        } else {
+          qAnswers[q.id] = answers[qi] !== null ? q.options[answers[qi]].text : '';
+        }
+      });
+
+      return {
+        timestamp: new Date().toISOString(),
+        archetype: result.archetype.title,
+        scores: result.pct,
+        demographics: {
+          gender: el('demo-gender').value || 'Unspecified',
+          age: el('demo-age').value || 'Unspecified',
+          region: el('demo-region').value || 'Unspecified',
+          heritage: el('demo-heritage').value || 'Unspecified',
+          marital: el('demo-marital').value || 'Unspecified',
+          syed: el('demo-syed').value || 'Unspecified',
+          kids: el('demo-kids').value || 'Unspecified',
+          background: el('demo-background').value || 'Unspecified'
+        },
+        responses: qAnswers
+      };
+    }
+
+    function saveLocally(payload) {
+      try {
+        const existing = JSON.parse(localStorage.getItem('shia_marriage_blueprint_responses') || '[]');
+        existing.push(payload);
+        localStorage.setItem('shia_marriage_blueprint_responses', JSON.stringify(existing));
+      } catch (e) {}
+    }
+
+    async function sendToBackend(payload) {
+      if (!WEBHOOK_URL) {
+        el('sync-status').textContent = 'Saved locally in your browser (connect WEBHOOK_URL to sync to Google Sheets).';
+        return;
+      }
+      el('sync-status').textContent = 'Recording anonymous response...';
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        el('sync-status').textContent = 'Anonymous response recorded. Thank you for contributing to the study!';
+      } catch (err) {
+        el('sync-status').textContent = 'Saved locally (offline mode).';
+      }
+    }
+
+    function showResults() {
+      const result = computeScores();
+      lastResult = result;
+
+      el('res-title').textContent = result.archetype.title;
+      el('res-subtitle').textContent = result.archetype.subtitle;
+      el('res-desc').textContent = result.archetype.desc;
+      el('res-match').innerHTML = `<strong>${result.archetype.match.split(':')[0]}:</strong>${result.archetype.match.split(':').slice(1).join(':')}`;
+      el('radar-container').innerHTML = buildRadarSVG(result.pct);
+
+      const barsWrap = el('dim-bars');
+      barsWrap.innerHTML = '';
+      DIMENSIONS.forEach(d => {
+        const val = result.pct[d.key];
+        barsWrap.innerHTML += `
+          <div>
+            <div class="dim-row-top">
+              <span>${d.label}</span>
+              <span>${val}%</span>
+            </div>
+            <div class="dim-track">
+              <div class="dim-fill" style="width:${val}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const payload = buildPayload(result);
+      saveLocally(payload);
+      sendToBackend(payload);
+      showScreen('screen-result');
+    }
+
+    function downloadStoryCard() {
+      if (!lastResult) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, '#111830');
+      grad.addColorStop(1, '#22305C');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = '#D4A853';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, 984, 1254);
+
+      ctx.fillStyle = '#E9CA86';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✦  SHIA MARRIAGE BLUEPRINT  ✦', 540, 145);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 72px Georgia, serif';
+      ctx.fillText(lastResult.archetype.title, 540, 260);
+
+      ctx.fillStyle = '#D9E0F2';
+      ctx.font = 'italic 28px Georgia, serif';
+      ctx.fillText(lastResult.archetype.subtitle, 540, 325);
+
+      ctx.strokeStyle = 'rgba(212, 168, 83, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(240, 375);
+      ctx.lineTo(840, 375);
+      ctx.stroke();
+
+      let y = 475;
+      DIMENSIONS.forEach(d => {
+        const val = lastResult.pct[d.key];
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#FCFBF8';
+        ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(d.label, 130, y);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#E9CA86';
+        ctx.fillText(val + '%', 950, y);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+        ctx.fillRect(130, y + 22, 820, 22);
+
+        ctx.fillStyle = '#D4A853';
+        ctx.fillRect(130, y + 22, Math.round(8.2 * val), 22);
+
+        y += 120;
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(252, 251, 248, 0.78)';
+      ctx.font = '24px sans-serif';
+      ctx.fillText('Your Shia Marriage Blueprint · Anonymous Sociological Quiz', 540, 1235);
+
+      const link = document.createElement('a');
+      link.download = 'shia-marriage-blueprint.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function exportLocalCSV() {
+      const rows = JSON.parse(localStorage.getItem('shia_marriage_blueprint_responses') || '[]');
+      if (!rows.length) {
+        alert('No local responses saved in this browser yet.');
+        return;
+      }
+      const qKeys = QUESTIONS.map(q => q.id);
+      const headers = [
+        'timestamp','archetype','deen','aza','trad','akhlaq','pragmatic',
+        'gender','age','region','heritage','marital','syed','kids','background',
+        ...qKeys
+      ];
+      const lines = [headers.join(',')];
+      rows.forEach(r => {
+        const vals = [
+          r.timestamp, r.archetype,
+          r.scores.deen, r.scores.aza, r.scores.trad, r.scores.akhlaq, r.scores.pragmatic,
+          r.demographics.gender, r.demographics.age, r.demographics.region, r.demographics.heritage,
+          r.demographics.marital, r.demographics.syed, r.demographics.kids, r.demographics.background,
+          ...qKeys.map(k => r.responses[k] || '')
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+        lines.push(vals.join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'shia_marriage_blueprint_local.csv';
+      a.click();
+    }
+
+    el('btn-start').addEventListener('click', () => {
+      currentIdx = 0;
+      renderQuestion();
+      showScreen('screen-quiz');
+    });
+
+    el('btn-prev').addEventListener('click', () => {
+      if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+    });
+
+    el('btn-next').addEventListener('click', () => {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showScreen('screen-demo');
+      }
+    });
+
+    el('btn-demo-back').addEventListener('click', () => showScreen('screen-quiz'));
+    el('btn-finish').addEventListener('click', showResults);
+
+    el('btn-copy').addEventListener('click', () => {
+      if (!lastResult) return;
+      const summary = [
+        `My Shia Marriage Blueprint: "${lastResult.archetype.title}"`,
+        DIMENSIONS.map(d => `• ${d.short}: ${lastResult.pct[d.key]}%`).join('\n')
+      ].join('\n\n');
+      navigator.clipboard.writeText(summary).then(() => {
+        el('btn-copy').textContent = 'Copied! ✓';
+        setTimeout(() => { el('btn-copy').textContent = 'Copy Shareable Result'; }, 2000);
+      });
+    });
+
+    el('btn-png').addEventListener('click', downloadStoryCard);
+
+    el('btn-retake').addEventListener('click', () => {
+      QUESTIONS.forEach((q, i) => { answers[i] = q.type === 'multi' ? [] : null; });
+      currentIdx = 0;
+      showScreen('screen-intro');
+    });
+
+    el('btn-export-csv').addEventListener('click', exportLocalCSV);
+  </script>
+</body>
+</html>
+'''
+
+with open('shia_marriage_blueprint.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("Saved shia_marriage_blueprint.html successfully! Size:", len(html_code), "bytes")
